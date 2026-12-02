@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAMPUS — Student Course Registration System</title>
+    <meta
+      name="description"
+      content="University course catalog, prerequisite and schedule conflict validation, weekly timetable, and academic administration portal."
+    />
+    <meta property="og:title" content="CAMPUS — Student Course Registration System" />
+    <meta
+      property="og:description"
+      content="University course catalog, prerequisite and schedule conflict validation, weekly timetable, and academic administration portal."
+    />
+    <meta property="og:type" content="website" />
+    <meta http-equiv="refresh" content="0; url=login.html" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var raw = sessionStorage.getItem('campus_session_v4');
+          if (raw) {
+            var session = JSON.parse(raw);
+            if (session && session.role === 'admin') {
+              window.location.replace('admin-dashboard.html');
+              return;
+            }
+            if (session && session.role === 'student') {
+              window.location.replace('student-dashboard.html');
+              return;
+            }
+          }
+        } catch (e) {
+          // Ignore storage read errors and fall back to login
+        }
+        window.location.replace('login.html');
+      })();
+    </script>
+  </head>
+  <body class="entry-redirect">
+    <main class="entry-fallback">
+      <div class="entry-card">
+        <p class="entry-kicker">CAMPUS Academic Portal</p>
+        <h1>Redirecting to Course Registration</h1>
+        <p>If your browser does not redirect automatically, open the login page below.</p>
+        <a class="btn btn-primary" href="login.html">Open Login Page</a>
+      </div>
+    </main>
+  </body>
+</html>
