@@ -49,6 +49,11 @@ export default defineConfig(() => {
           if (fs.existsSync(readmeSrc)) {
             fs.copyFileSync(readmeSrc, path.resolve(distDir, 'README.md'));
           }
+
+          const nojekyllSrc = path.resolve(__dirname, '.nojekyll');
+          if (fs.existsSync(nojekyllSrc)) {
+            fs.copyFileSync(nojekyllSrc, path.resolve(distDir, '.nojekyll'));
+          }
         },
       },
     ],
